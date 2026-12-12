@@ -12,9 +12,9 @@ python3 -m http.server 4173 --bind 0.0.0.0
 
 Then open `http://localhost:4173`.
 
-## Deployment
+## Deploy with GitHub Pages
 
-Merging to `main` runs `.github/workflows/deploy-pages.yml` and publishes `index.html` to GitHub Pages.
+`index.html` is at the repository root. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub Pages will publish the page from that branch on each update.
 
 ## Source context
 
