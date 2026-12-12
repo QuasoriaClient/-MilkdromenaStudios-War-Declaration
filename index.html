@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c12">
+  <meta name="description" content="Quasoria Client's 2026 call-out: not actual beef, but the fake version in this matchup is not getting a pass.">
+  <title>Quasoria vs. Aerospace — 2026 Call-Out</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c12;
+      --panel: #12141d;
+      --panel-raised: #191b26;
+      --line: #2b2d3a;
+      --text: #f5f5f4;
+      --muted: #aaaaba;
+      --dim: #79798b;
+      --lime: #d5ff58;
+      --purple: #a994ff;
+      --red: #ff776d;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 78% 6%, rgba(101, 84, 203, .11), transparent 31rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { color: var(--bg); background: var(--lime); }
+    .skip-link {
+      position: fixed;
+      z-index: 10;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border-radius: 8px;
+      background: var(--lime);
+      color: var(--bg);
+      font-weight: 800;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .page { width: min(var(--max), calc(100% - 56px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); letter-spacing: .06em; }
+
+    /* Current, clean header */
+    .topbar {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(213,255,88,.5);
+      border-radius: 10px;
+      background: rgba(213,255,88,.1);
+      color: var(--lime);
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -.1em;
+    }
+    .brand-name { display: block; font-size: 10px; font-weight: 850; letter-spacing: .15em; line-height: 1.2; }
+    .brand-sub { display: block; margin-top: 4px; color: var(--dim); font-family: var(--mono); font-size: 8px; letter-spacing: .07em; }
+    .top-meta { display: flex; align-items: center; gap: 9px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
+    .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px rgba(213,255,88,.45); }
+    .top-link { color: #dedbea; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .top-link:hover { color: var(--lime); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+    /* 2026 game-lobby style matchup, not a military control panel */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(400px, .98fr);
+      gap: clamp(30px, 5vw, 68px);
+      align-items: center;
+      padding: 72px 0 84px;
+    }
+    .hero-copy { max-width: 610px; }
+    .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: #b7b6c8; font-family: var(--mono); font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow .lime { color: var(--lime); }
+    .hero h1 {
+      margin: 24px 0 20px;
+      font-size: clamp(3.9rem, 8.2vw, 7.3rem);
+      font-weight: 950;
+      letter-spacing: -.095em;
+      line-height: .87;
+    }
+    .hero h1 span { display: block; color: var(--lime); white-space: nowrap; }
+    .hero-lede { max-width: 490px; margin: 0; color: #c8c7d2; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.7; }
+    .hero-lede strong { color: var(--text); }
+    .tone-box {
+      display: grid;
+      grid-template-columns: 75px 1fr;
+      gap: 12px;
+      align-items: start;
+      max-width: 495px;
+      margin-top: 22px;
+      padding: 13px 15px;
+      border: 1px solid #353541;
+      border-radius: 12px;
+      background: rgba(255,255,255,.035);
+    }
+    .tone-box b { padding-top: 2px; color: var(--lime); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .tone-box p { margin: 0; color: #c2c1cc; font-size: 11px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; margin-top: 24px; }
+    .button {
+      display: inline-flex;
+      min-height: 45px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--lime);
+      color: #11120e;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 850;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(213,255,88,.16); }
+    .text-link { color: #d4d0e0; font-size: 10px; font-weight: 700; text-decoration: underline; text-decoration-color: #77718a; text-underline-offset: 4px; }
+    .text-link:hover { color: var(--lime); }
+
+    /* Purpose-built matchup card */
+    .matchup {
+      position: relative;
+      padding: 18px;
+      overflow: hidden;
+      border: 1px solid #333542;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(27,29,42,.98), rgba(16,17,24,.98));
+      box-shadow: 0 24px 65px rgba(0,0,0,.23);
+    }
+    .matchup::before {
+      position: absolute;
+      top: -85px;
+      right: -70px;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(169,148,255,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 26px rgba(169,148,255,.025), 0 0 0 53px rgba(169,148,255,.018);
+      content: "";
+      pointer-events: none;
+    }
+    .matchup-head, .matchup-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .matchup-head { padding: 0 2px 14px; border-bottom: 1px solid #30313d; color: #a9a8ba; font-family: var(--mono); font-size: 8px; letter-spacing: .09em; text-transform: uppercase; }
+    .pill { padding: 5px 8px; border: 1px solid rgba(213,255,88,.26); border-radius: 99px; background: rgba(213,255,88,.07); color: var(--lime); font-size: 7px; }
+    .matchup-stage { position: relative; display: grid; grid-template-columns: 1fr 40px 1fr; gap: 8px; align-items: center; padding: 25px 0 21px; }
+    .player-card {
+      min-height: 154px;
+      padding: 15px 13px;
+      border: 1px solid #393b49;
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+    }
+    .player-card.real { border-color: rgba(213,255,88,.32); background: linear-gradient(145deg, rgba(213,255,88,.085), rgba(255,255,255,.025)); }
+    .player-card.fake { border-color: rgba(255,119,109,.3); background: linear-gradient(145deg, rgba(255,119,109,.075), rgba(255,255,255,.025)); }
+    .player-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; color: #a9a8ba; font-family: var(--mono); font-size: 7px; letter-spacing: .06em; text-transform: uppercase; }
+    .player-label { display: inline-flex; align-items: center; gap: 5px; }
+    .player-label i { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+    .fake .player-label i { background: var(--red); }
+    .client-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      margin: 17px 0 10px;
+      border: 1px solid rgba(213,255,88,.35);
+      border-radius: 14px;
+      background: rgba(213,255,88,.1);
+      color: var(--lime);
+      font-size: 24px;
+      font-weight: 950;
+    }
+    .fake .client-icon { border-color: rgba(255,119,109,.34); background: rgba(255,119,109,.09); color: var(--red); font-family: var(--mono); font-size: 20px; }
+    .player-card h2 { margin: 0; font-size: 12px; font-weight: 850; letter-spacing: -.02em; line-height: 1.25; }
+    .player-card p { margin: 4px 0 0; color: #9392a5; font-size: 8px; line-height: 1.4; }
+    .vs-badge { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #4b4b5b; border-radius: 50%; background: #20212c; color: #d7d4e1; font-family: var(--mono); font-size: 9px; font-weight: 900; }
+    .route-strip { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 11px 12px; border: 1px solid rgba(255,119,109,.25); border-radius: 10px; background: rgba(255,119,109,.055); }
+    .route-strip span { color: #c4a7a7; font-family: var(--mono); font-size: 7px; letter-spacing: .05em; text-transform: uppercase; }
+    .route-strip code { overflow-wrap: anywhere; color: #f0e9ed; font-family: var(--mono); font-size: 9px; }
+    .route-strip b { color: var(--red); font-family: var(--mono); font-size: 7px; letter-spacing: .04em; }
+    .matchup-foot { margin-top: 13px; color: #777789; font-family: var(--mono); font-size: 7px; letter-spacing: .05em; text-transform: uppercase; }
+    .matchup-foot strong { color: var(--lime); font-weight: 600; }
+
+    /* The one real issue */
+    .point-section { padding: 32px 0 80px; border-top: 1px solid var(--line); }
+    .section-top { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 19px; color: #9f9eaf; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .section-top strong { color: var(--lime); font-weight: 600; }
+    .point-grid { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(270px, .87fr); gap: 18px; }
+    .point-card, .status-card { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .point-card { padding: clamp(22px, 4vw, 34px); }
+    .point-kicker { margin: 0 0 13px; color: var(--purple); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .point-card h2 { max-width: 660px; margin: 0; font-size: clamp(2.2rem, 4.5vw, 4.2rem); font-weight: 920; letter-spacing: -.08em; line-height: .96; }
+    .point-card h2 span { color: var(--lime); }
+    .point-card > p:not(.point-kicker) { max-width: 570px; margin: 18px 0 0; color: #b7b6c6; font-size: 13px; line-height: 1.8; }
+    .point-card > p strong { color: var(--text); }
+    .status-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 290px; padding: 23px; background: linear-gradient(145deg, #1b1c29, #12131b); }
+    .status-label { color: #9291a3; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--purple); vertical-align: middle; }
+    .status-card h3 { margin: 28px 0 9px; font-size: 23px; font-weight: 850; letter-spacing: -.06em; line-height: 1.05; }
+    .status-card p { margin: 0; color: #b2b1c0; font-size: 11px; line-height: 1.7; }
+    .status-bottom { display: flex; justify-content: space-between; gap: 10px; margin-top: 25px; padding-top: 13px; border-top: 1px solid var(--line); color: #9291a3; font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+    .status-bottom strong { color: var(--lime); }
+
+    /* Transparent receipts */
+    .receipts { padding: 0 0 75px; }
+    .receipts-heading { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 35px; align-items: end; margin: 22px 0 22px; }
+    .receipts-heading h2 { margin: 0; font-size: clamp(2.6rem, 5.8vw, 5rem); font-weight: 950; letter-spacing: -.09em; line-height: .88; }
+    .receipts-heading p { max-width: 620px; margin: 0; color: #b5b4c2; font-size: 12px; line-height: 1.8; }
+    .receipts-heading code { padding: 2px 5px; border-radius: 4px; background: rgba(169,148,255,.15); color: #c9baff; font-family: var(--mono); font-size: 10px; }
+    .source-box { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .source-box-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 13px 17px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.025); color: #cac8d5; font-family: var(--mono); font-size: 8px; letter-spacing: .05em; text-transform: uppercase; }
+    .source-box-head span:last-child { color: var(--lime); }
+    .source-line { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 15px 17px; border-bottom: 1px solid #262834; }
+    .source-line:last-of-type { border-bottom: 0; }
+    .source-number { color: var(--purple); font-family: var(--mono); font-size: 9px; font-weight: 700; }
+    .source-text { margin: 0; color: #c2c1cf; font-size: 11px; line-height: 1.7; }
+    .source-text strong { color: #f2f1f5; }
+    .source-text code { overflow-wrap: anywhere; color: #c9baff; font-family: var(--mono); font-size: 10px; }
+    .source-tag { padding: 4px 7px; border: 1px solid #414151; border-radius: 5px; color: #9b9aaa; font-family: var(--mono); font-size: 7px; white-space: nowrap; }
+    .source-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; padding: 13px 17px; border-top: 1px solid var(--line); background: rgba(255,255,255,.02); color: #9796a7; font-size: 9px; }
+    .source-link { color: var(--lime); font-weight: 800; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .source-caveat { margin: 10px 0 0; color: #858495; font-size: 9px; line-height: 1.6; }
+
+    .closer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+      margin-bottom: 25px;
+      padding: 24px 27px;
+      border: 1px solid #414151;
+      border-radius: 16px;
+      background: linear-gradient(110deg, rgba(169,148,255,.12), rgba(213,255,88,.055));
+    }
+    .closer-copy { max-width: 720px; }
+    .closer-label { margin: 0 0 6px; color: var(--purple); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .closer h2 { margin: 0; font-size: clamp(1.65rem, 3.5vw, 2.8rem); font-weight: 920; letter-spacing: -.07em; line-height: 1.03; }
+    .closer p:not(.closer-label) { margin: 8px 0 0; color: #bcbac9; font-size: 11px; line-height: 1.65; }
+    .copy-area { min-width: 185px; text-align: right; }
+    .copy-button { white-space: nowrap; }
+    .copy-status { min-height: 16px; margin: 8px 0 0; color: var(--lime); font-family: var(--mono); font-size: 8px; }
+    .footer { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); color: #858495; font-size: 9px; }
+    .footer strong { color: #dad9e2; font-size: 9px; letter-spacing: .08em; }
+    .footer p { margin: 0; text-align: center; }
+    .footer-link { color: #aaa9b8; font-family: var(--mono); font-size: 8px; text-decoration: none; text-transform: uppercase; }
+    .footer-link:hover { color: var(--lime); }
+
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(340px, .92fr); gap: 28px; }
+      .hero h1 { font-size: clamp(3.5rem, 7.2vw, 5.6rem); }
+      .matchup { padding: 14px; }
+      .player-card { padding: 12px 10px; }
+    }
+    @media (max-width: 760px) {
+      .page { width: min(var(--max), calc(100% - 36px)); }
+      .top-meta { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 52px 0 65px; }
+      .hero-copy { max-width: none; }
+      .hero h1 { font-size: clamp(4rem, 12vw, 6.5rem); }
+      .hero-lede, .tone-box { max-width: 600px; }
+      .matchup { width: min(100%, 620px); margin-left: auto; }
+      .point-grid { grid-template-columns: 1fr; }
+      .status-card { min-height: 250px; }
+      .receipts-heading { grid-template-columns: 1fr; gap: 14px; }
+      .receipts-heading h2 br { display: none; }
+      .closer { align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .page { width: calc(100% - 30px); }
+      .topbar { min-height: 67px; gap: 12px; }
+      .brand-name { font-size: 9px; }
+      .brand-sub { font-size: 7px; }
+      .top-link { max-width: 110px; font-size: 9px; text-align: right; }
+      .hero { padding: 43px 0 54px; }
+      .hero h1 { font-size: clamp(3.1rem, 12vw, 4.1rem); }
+      .eyebrow { font-size: 8px; }
+      .tone-box { grid-template-columns: 1fr; gap: 3px; }
+      .matchup-stage { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 5px; padding: 19px 0 15px; }
+      .player-card { min-height: 142px; padding: 10px 8px; }
+      .player-top { flex-wrap: wrap; font-size: 6px; }
+      .client-icon { width: 41px; height: 41px; margin: 14px 0 8px; border-radius: 12px; font-size: 21px; }
+      .player-card h2 { font-size: 10px; }
+      .player-card p { font-size: 7px; }
+      .vs-badge { width: 28px; height: 28px; font-size: 8px; }
+      .route-strip { grid-template-columns: auto 1fr; gap: 6px 9px; }
+      .route-strip b { grid-column: 2; }
+      .route-strip code { font-size: 8px; }
+      .matchup-foot { align-items: flex-start; font-size: 6px; }
+      .section-top { align-items: flex-start; font-size: 7px; }
+      .point-section { padding-bottom: 60px; }
+      .point-card h2 { font-size: 2.45rem; }
+      .receipts-heading h2 { font-size: 3.3rem; }
+      .source-line { grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 13px 12px; }
+      .source-tag { grid-column: 2; justify-self: start; }
+      .source-box-head, .source-foot { padding-right: 12px; padding-left: 12px; }
+      .closer { flex-direction: column; gap: 18px; padding: 21px; }
+      .copy-area { width: 100%; text-align: left; }
+      .copy-button { width: 100%; }
+      .footer { flex-wrap: wrap; justify-content: space-between; padding: 15px 0; }
+      .footer p { order: 3; width: 100%; text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the call-out</a>
+  <div class="page" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Quasoria Client, back to top">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span><span class="brand-name">QUASORIA CLIENT</span><span class="brand-sub">OPEN CHALLENGE / 2026</span></span>
+      </a>
+      <div class="top-meta"><i class="meta-dot" aria-hidden="true"></i><span>Sharjah · 12 Dec 2026</span></div>
+      <a class="top-link" href="#receipts">Check the build ↘</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="lime">QUASORIA CLIENT</span><span>·</span><span>2026 / OPEN CHALLENGE</span></p>
+          <h1 id="hero-title">I DECLARE<span>WAR ON YOU.</span></h1>
+          <p class="hero-lede"><strong>MilkdromedaStudios,</strong> you called out Quasoria—but your launcher sent the matchup to the wrong build.</p>
+          <div class="tone-box">
+            <b>For clarity</b>
+            <p>This is a meme war. We’re not actually beefing, and nobody’s getting cancelled. The fake client is the one thing I’m serious about.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="#the-point">The actual issue <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#receipts">I checked the source</a>
+          </div>
+        </div>
+
+        <aside class="matchup" aria-label="Client matchup: Quasoria against an Eaglercraft 26.3 entry">
+          <div class="matchup-head"><span>2026 client showdown</span><span class="pill">Build check: failed</span></div>
+          <div class="matchup-stage">
+            <article class="player-card real">
+              <div class="player-top"><span class="player-label"><i aria-hidden="true"></i> Quasoria side</span><span>01</span></div>
+              <div class="client-icon" aria-hidden="true">Q</div>
+              <h2>QUASORIA CLIENT</h2>
+              <p>The actual client</p>
+            </article>
+            <span class="vs-badge" aria-hidden="true">VS</span>
+            <article class="player-card fake">
+              <div class="player-top"><span class="player-label"><i aria-hidden="true"></i> Launcher pick</span><span>02</span></div>
+              <div class="client-icon" aria-hidden="true">?</div>
+              <h2>EAGLERCRAFT 26.3</h2>
+              <p>Loaded as “Quasoria”</p>
+            </article>
+          </div>
+          <div class="route-strip"><span>Launch target</span><code>play.html?id=eaglercraft-26.3</code><b>Not the client</b></div>
+          <div class="matchup-foot"><span>Challenge accepted</span><span>Wrong build selected <strong>↗</strong></span></div>
+        </aside>
+      </section>
+
+      <section class="point-section" id="the-point" aria-labelledby="point-title">
+        <div class="section-top"><strong id="point-title">One joke. One real complaint.</strong><span>About the build, not the person.</span></div>
+        <div class="point-grid">
+          <article class="point-card">
+            <p class="point-kicker">The part I mean</p>
+            <h2>You used a fake version of my client.</h2>
+            <p>Your launcher labels the matchup “Quasoria,” but the launch button points to <strong>the Eaglercraft 26.3 catalog entry</strong>—not a dedicated Quasoria Client build. That’s not the real client, and I’m not letting that slide.</p>
+          </article>
+          <aside class="status-card" aria-label="Quasoria development status">
+            <div class="status-label"><i class="status-dot" aria-hidden="true"></i>Honest status</div>
+            <div>
+              <h3>Fair. This client is unfinished.</h3>
+              <p>I’m not going to pretend it’s ready. But soon you’ll regret challenging the wrong build.</p>
+            </div>
+            <div class="status-bottom"><span>Quasoria Client</span><strong>Still building</strong></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="receipts" id="receipts" aria-labelledby="receipts-heading">
+        <div class="section-top"><strong id="receipts-heading">The receipts</strong><span>Look for yourself</span></div>
+        <div class="receipts-heading">
+          <h2>It’s right<br>in the launcher.</h2>
+          <p>The public source labels Aerospace Client as “The fork”. Its “Launch Quasoria” button points to <code>eaglercraft-26.3</code>, which the launcher lists as “Eaglercraft 26.3” / “The original build”. That’s the route I’m calling out.</p>
+        </div>
+        <div class="source-box">
+          <div class="source-box-head"><span>All of Eaglercraft / launcher/index.html</span><span>Public source · checked 12 Dec 2026</span></div>
+          <div class="source-line">
+            <span class="source-number">01</span>
+            <p class="source-text"><strong>Aerospace Client</strong> is labelled “The fork” on the launcher’s war card.</p>
+            <span class="source-tag">in source</span>
+          </div>
+          <div class="source-line">
+            <span class="source-number">02</span>
+            <p class="source-text">The “Launch Quasoria” button links to <code>play.html?id=eaglercraft-26.3</code>.</p>
+            <span class="source-tag">in source</span>
+          </div>
+          <div class="source-line">
+            <span class="source-number">03</span>
+            <p class="source-text">That entry is titled <strong>“Eaglercraft 26.3”</strong> and described as <strong>“The original build”</strong>.</p>
+            <span class="source-tag">in source</span>
+          </div>
+          <div class="source-foot">
+            <span>MilkdromedaStudios/all-of-eaglercraft</span>
+            <a class="source-link" href="https://github.com/MilkdromedaStudios/all-of-eaglercraft/blob/main/launcher/index.html" target="_blank" rel="noopener noreferrer">Open the launcher source ↗</a>
+          </div>
+        </div>
+        <p class="source-caveat">“Fake version” is my read of the route and labels above. Check the linked source and make your own call.</p>
+      </section>
+
+      <section class="closer" aria-labelledby="closer-title">
+        <div class="closer-copy">
+          <p class="closer-label">Last thing</p>
+          <h2 id="closer-title">Bring the real Quasoria next time.</h2>
+          <p>No actual beef. I just want the right client in the matchup.</p>
+        </div>
+        <div class="copy-area">
+          <button class="button copy-button" id="copy-declaration" type="button">Copy the declaration ↗</button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>QUASORIA CLIENT</strong>
+      <p>Challenge the build. Leave the people alone.</p>
+      <a class="footer-link" href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const button = document.getElementById("copy-declaration");
+      const status = document.getElementById("copy-status");
+      const text = "I declare war on you, MilkdromedaStudios. This is not actual beef, and nobody's getting cancelled. You used a fake version of Quasoria Client, and I'm not letting that slide. Fair, this client is unfinished—but soon you'll regret challenging the wrong build.";
+
+      button?.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const field = document.createElement("textarea");
+            field.value = text;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand("copy");
+            field.remove();
+            if (!copied) throw new Error("Clipboard unavailable");
+          }
+          status.textContent = "Copied. Keep it about the client.";
+        } catch {
+          status.textContent = "Clipboard unavailable. You can copy the declaration from the page.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
